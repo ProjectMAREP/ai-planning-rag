@@ -5,6 +5,7 @@ from typing import List, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from openai import OpenAI
 
@@ -48,6 +49,23 @@ def get_db_conn():
 
 
 app = FastAPI(title="Planning RAG MVP - Python")
+
+# ------------------ CORS ------------------
+# Configura orígenes permitidos mediante la variable de entorno `CORS_ORIGINS`.
+# Si está vacía o es '*', se permiten todos los orígenes.
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
+if CORS_ORIGINS.strip() == "*" or not CORS_ORIGINS:
+    _origins = ["*"]
+else:
+    _origins = [o.strip() for o in CORS_ORIGINS.split(",") if o.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # ------------------ MODELOS ------------------
 
