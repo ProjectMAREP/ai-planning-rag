@@ -1,0 +1,12 @@
+[
+  {
+    "id": "kb1",
+    "projectType": "fintech",
+    "text": "Plantilla de proyecto de sistema de préstamos: fases típicas análisis, diseño, desarrollo, QA, despliegue. Usar equipo con Backend, Mobile, QA y PM..."
+  },
+  {
+    "id": "kb2",
+    "projectType": "mobile",
+    "text": "Buenas prácticas para proyectos mobile: pruebas en dispositivos reales, diseño de UX, versiones incrementales en sprints de 2 semanas..."
+  }
+]
